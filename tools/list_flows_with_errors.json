@@ -1,0 +1,83 @@
+{
+  "_id": "6b1ac16630d3e0fadbe183aa",
+  "name": "List flows with errors",
+  "_integrationId": "6b1ac14462909c77fa4de8c0",
+  "description": "Lists every flow in the Celigo environment that has open errors. Checks all integrations and returns, for each integration, its name and the flows that have open errors with the open error count (numError) and the time of the latest error (lastErrorAt). Integrations with no errors come back with an empty flowsWithErrors list. Use this first when asked for all errors, then call get_flow_errors for each flow to see what the errors say. Read-only. No input needed.",
+  "input": {
+    "schemaMode": "json",
+    "schema": {
+      "type": "object"
+    }
+  },
+  "output": {
+    "schemaMode": "json",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "integrations": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        }
+      }
+    },
+    "mappings": [
+      {
+        "generate": "integrations",
+        "dataType": "objectarray",
+        "extract": "$.integrations",
+        "status": "Active"
+      }
+    ]
+  },
+  "routers": [
+    {
+      "id": "main",
+      "name": "Main",
+      "branches": [
+        {
+          "name": "List integrations, then error counts",
+          "pageProcessors": [
+            {
+              "type": "export",
+              "_exportId": "6b1ac1488e4493292366d8d9",
+              "responseMapping": {
+                "fields": [],
+                "lists": [
+                  {
+                    "generate": "integrations",
+                    "fields": [
+                      {
+                        "extract": "data[*]._id",
+                        "generate": "integrationId"
+                      },
+                      {
+                        "extract": "data[*].name",
+                        "generate": "integrationName"
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "type": "export",
+              "_exportId": "6b1ac14b966ea0ceac3495e1",
+              "responseMapping": {
+                "fields": [
+                  {
+                    "extract": "data",
+                    "generate": "flowsWithErrors"
+                  }
+                ],
+                "lists": []
+              }
+            }
+          ],
+          "nextRouterId": "outputRouter"
+        }
+      ]
+    }
+  ]
+}

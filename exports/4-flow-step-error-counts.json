@@ -1,0 +1,14 @@
+{
+  "_id": "6b1ac14d8e4493292366d902",
+  "name": "Celigo API - flow step error counts",
+  "description": "GET /flows/{flowId}/errors. Returns open error counts per step of one flow.",
+  "adaptorType": "HTTPExport",
+  "_connectionId": "6b18560ac652ade950f0c5d3",
+  "isLookup": true,
+  "type": "all",
+  "pageSize": 1,
+  "http": {
+    "relativeURI": "/flows/{{record.flowId}}/errors",
+    "method": "GET"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "_id": "6b1ac1488e4493292366d8d9",
+  "name": "Celigo API - list integrations",
+  "description": "GET /integrations. Returns every integration in the environment (used to know which integrations to check for errors).",
+  "adaptorType": "HTTPExport",
+  "_connectionId": "6b18560ac652ade950f0c5d3",
+  "isLookup": true,
+  "type": "all",
+  "pageSize": 1000,
+  "http": {
+    "relativeURI": "/integrations",
+    "method": "GET"
+  }
+}

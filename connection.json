@@ -1,0 +1,22 @@
+{
+  "_id": "6b18560ac652ade950f0c5d3",
+  "type": "http",
+  "name": "Celigo Error Finder API Connection",
+  "http": {
+    "formType": "http",
+    "mediaType": "json",
+    "baseURI": "https://api.integrator.io/v1",
+    "concurrencyLevel": 25,
+    "targetConcurrencyLevel": 25,
+    "auth": {
+      "type": "token",
+      "token": {
+        "token": "<YOUR CELIGO API TOKEN - not included>",
+        "location": "header",
+        "headerName": "Authorization",
+        "scheme": "Bearer"
+      }
+    }
+  },
+  "autoRecoverRateLimitErrors": true
+}

@@ -1,0 +1,142 @@
+{
+  "_id": "6b1ac16edba0d13eeb899ae9",
+  "name": "Get flow errors",
+  "_integrationId": "6b1ac14462909c77fa4de8c0",
+  "description": "Returns the open errors of one Celigo flow, grouped by error pattern so thousands of errors collapse into a few problems. Output: flowName, integrationId, whether the flow is disabled, and steps (one per flow step, with stepId as _expOrImpId and numError). Each step with errors has errorGroups: code, pattern, source, count in the sampled page, firstSeen, lastSeen, a full sampleMessage and up to 3 sampleErrorIds. Use the sampleMessage to explain the root cause and recommend a fix. Read-only: never retries or resolves errors. Input: flowId (24-character hex id, from list_flows_with_errors).",
+  "input": {
+    "schemaMode": "json",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "flowId"
+      ],
+      "properties": {
+        "flowId": {
+          "type": "string",
+          "pattern": "^[a-fA-F0-9]{24}$",
+          "description": "The 24-character hex _id of the flow."
+        }
+      }
+    }
+  },
+  "output": {
+    "schemaMode": "json",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "flowId": {
+          "type": "string"
+        },
+        "flowName": {
+          "type": "string"
+        },
+        "integrationId": {
+          "type": "string"
+        },
+        "flowDisabled": {
+          "type": "boolean"
+        },
+        "steps": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        }
+      }
+    },
+    "mappings": [
+      {
+        "generate": "flowId",
+        "dataType": "string",
+        "extract": "$.flowId",
+        "status": "Active"
+      },
+      {
+        "generate": "flowName",
+        "dataType": "string",
+        "extract": "$.flowName",
+        "status": "Active"
+      },
+      {
+        "generate": "integrationId",
+        "dataType": "string",
+        "extract": "$.integrationId",
+        "status": "Active"
+      },
+      {
+        "generate": "flowDisabled",
+        "dataType": "boolean",
+        "extract": "$.flowDisabled",
+        "status": "Active"
+      },
+      {
+        "generate": "steps",
+        "dataType": "objectarray",
+        "extract": "$.steps",
+        "status": "Active"
+      }
+    ]
+  },
+  "routers": [
+    {
+      "id": "main",
+      "name": "Main",
+      "branches": [
+        {
+          "name": "Flow details, step counts, grouped errors",
+          "pageProcessors": [
+            {
+              "type": "export",
+              "_exportId": "6b1ac14c966ea0ceac3495ef",
+              "responseMapping": {
+                "fields": [
+                  {
+                    "extract": "data[0].name",
+                    "generate": "flowName"
+                  },
+                  {
+                    "extract": "data[0]._integrationId",
+                    "generate": "integrationId"
+                  },
+                  {
+                    "extract": "data[0].disabled",
+                    "generate": "flowDisabled"
+                  }
+                ],
+                "lists": []
+              }
+            },
+            {
+              "type": "export",
+              "_exportId": "6b1ac14d8e4493292366d902",
+              "responseMapping": {
+                "fields": [
+                  {
+                    "extract": "data[0].flowErrors",
+                    "generate": "steps"
+                  }
+                ],
+                "lists": []
+              }
+            },
+            {
+              "type": "export",
+              "_exportId": "6b1ac14f8e4493292366d91c",
+              "responseMapping": {
+                "fields": [
+                  {
+                    "extract": "data",
+                    "generate": "errorGroups"
+                  }
+                ],
+                "lists": []
+              }
+            }
+          ],
+          "nextRouterId": "outputRouter"
+        }
+      ]
+    }
+  ]
+}

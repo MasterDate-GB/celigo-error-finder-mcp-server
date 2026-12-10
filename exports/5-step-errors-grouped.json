@@ -1,0 +1,42 @@
+{
+  "_id": "6b1ac14f8e4493292366d91c",
+  "name": "Celigo API - step errors grouped",
+  "description": "GET /flows/{flowId}/{stepId}/errors for each step that has open errors, grouped by error pattern (fingerprint) with counts and a sample message.",
+  "adaptorType": "HTTPExport",
+  "_connectionId": "6b18560ac652ade950f0c5d3",
+  "isLookup": true,
+  "type": "all",
+  "pageSize": 1000,
+  "oneToMany": true,
+  "pathToMany": "steps",
+  "http": {
+    "relativeURI": "/flows/{{record._PARENT.flowId}}/{{record._expOrImpId}}/errors",
+    "method": "GET",
+    "response": {
+      "resourcePath": "errors"
+    }
+  },
+  "inputFilter": {
+    "type": "expression",
+    "expression": {
+      "version": "1",
+      "rules": [
+        "greaterthan",
+        [
+          "number",
+          [
+            "extract",
+            "numError"
+          ]
+        ],
+        0
+      ]
+    }
+  },
+  "hooks": {
+    "preSavePage": {
+      "_scriptId": "6b1ab995dba0d13eeb86b791",
+      "function": "preSavePage"
+    }
+  }
+}

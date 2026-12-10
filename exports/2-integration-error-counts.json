@@ -1,0 +1,33 @@
+{
+  "_id": "6b1ac14b966ea0ceac3495e1",
+  "name": "Celigo API - integration error counts",
+  "description": "GET /integrations/{id}/errors for one integration. Keeps only flows with open errors (numError > 0).",
+  "adaptorType": "HTTPExport",
+  "_connectionId": "6b18560ac652ade950f0c5d3",
+  "isLookup": true,
+  "type": "all",
+  "pageSize": 1000,
+  "oneToMany": true,
+  "pathToMany": "integrations",
+  "http": {
+    "relativeURI": "/integrations/{{record.integrationId}}/errors",
+    "method": "GET"
+  },
+  "filter": {
+    "type": "expression",
+    "expression": {
+      "version": "1",
+      "rules": [
+        "greaterthan",
+        [
+          "number",
+          [
+            "extract",
+            "numError"
+          ]
+        ],
+        0
+      ]
+    }
+  }
+}

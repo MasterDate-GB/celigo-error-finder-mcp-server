@@ -1,0 +1,8 @@
+{
+  "_id": "6b1ac14462909c77fa4de8c0",
+  "name": "Celigo Error Finder MCP Server",
+  "description": "Lets Claude (or any MCP client) find and explain open errors across the whole CSM Production environment. It uses one connection, Celigo Error Finder API Connection, to call the Celigo REST API, and it publishes two read-only tools through the Celigo Error Finder MCP Server.\n\nTools:\n1. list_flows_with_errors: checks every integration and returns the flows that have open errors, with the open error count and the time of the latest error. No input needed.\n2. get_flow_errors: takes a flow ID and returns the flow name and each failing step's errors, grouped by error pattern, with counts, first and last seen times, a full sample message and sample error IDs.\n\nHow it is used: ask Claude for all errors. Claude calls list_flows_with_errors, then get_flow_errors for each flow with errors, and then explains each problem and recommends how to fix it.\n\nSafety: read-only and advisory. It never retries, resolves, edits or deletes errors or records, and it does not post anywhere.\n\nLimits: grouping reads up to the first 1,000 errors per step and shows the top 8 patterns per step. The full open error count for each step is always returned.",
+  "_registeredConnectionIds": [
+    "6b18560ac652ade950f0c5d3"
+  ]
+}

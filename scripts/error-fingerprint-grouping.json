@@ -1,0 +1,6 @@
+{
+  "_id": "6b1ab995dba0d13eeb86b791",
+  "name": "Error fingerprint grouping (v3)",
+  "description": "Groups a page of flow-step open errors into problem groups by a masked message fingerprint, capped at 8 groups per page.",
+  "file": "error-fingerprint-grouping.js"
+}

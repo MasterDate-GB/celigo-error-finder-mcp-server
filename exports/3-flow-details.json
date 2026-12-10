@@ -1,0 +1,14 @@
+{
+  "_id": "6b1ac14c966ea0ceac3495ef",
+  "name": "Celigo API - flow details",
+  "description": "GET /flows/{flowId}. Returns the flow's name and its steps.",
+  "adaptorType": "HTTPExport",
+  "_connectionId": "6b18560ac652ade950f0c5d3",
+  "isLookup": true,
+  "type": "all",
+  "pageSize": 1,
+  "http": {
+    "relativeURI": "/flows/{{record.flowId}}",
+    "method": "GET"
+  }
+}
